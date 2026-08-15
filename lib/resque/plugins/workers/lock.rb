@@ -1,13 +1,6 @@
 require 'resque'
 
 module Resque
-  alias_method :orig_remove_queue, :remove_queue
-
-  def remove_queue(queue)
-    Resque.redis.keys('workerslock:*').each{ |x| Resque.redis.del(x) }
-    orig_remove_queue(queue)
-  end
-
   module Plugins
     module Workers
       module Lock
